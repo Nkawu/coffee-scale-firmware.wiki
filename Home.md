@@ -41,7 +41,7 @@ Both these methods will create a folder named `coffee-scale-firmware`​
 
 # Set up the Python environment on your computer
 
-There are several ways of achieving the steps below, I found using the python library esptool.py to be the most convenient to flash the ESP32 and using ampy to upload micropython scripts (AKA scale firmware). This assumes python3 is available on your computer.
+There are several ways of achieving the steps below, I found using the python library esptool.py to be the most convenient to flash the ESP32 and using ampy to upload MicroPython scripts (AKA scale firmware). This assumes python3 is available on your computer.
 
 1\. Create the python virtual environment (optional):
 
@@ -111,9 +111,9 @@ Output should look similar to this:
 export ESP32_PORT=/dev/cu.usbserial-01C010F8
 ```
 
-5\. Backup then erase the current ESP32 firmware, download and flash the micropython firmware:
+5\. Backup then erase the current ESP32 firmware, download and flash the MicroPython firmware:
 
-:exclamation: _You will not be able to flash the micropython firmware if you forget to erase the current flash!_
+:exclamation: _You will not be able to flash the MicroPython firmware if you do not erase the current flash!_
 
 ```sh
 # 1 - backup ESP32 factory 4MB firmware
