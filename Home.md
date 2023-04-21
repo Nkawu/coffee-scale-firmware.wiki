@@ -1,15 +1,13 @@
-Introduction
-------------
+# Introduction
 
 This wiki details how to get the bluetooth coffee scale working by:
 * installing MicroPython firmware on the ESP32 board
 * installing the coffee scale firmware (i.e. python scripts) on the ESP32
 * and finally calibrating the coffee scale so it provides accurate readings
 
-*NOTE: Steps below were performed on macOS. Please let me know how this can be done in a Windows environment*
+:exclamation: *Steps below were performed on macOS. Please let me know how this can be done in a Windows environment*
 
-Useful Links
-------------
+### Useful Links
 
 [Getting started with MicroPython on the ESP32](https://docs.micropython.org/en/latest/esp32/tutorial/intro.html)
 
@@ -19,8 +17,9 @@ Useful Links
 
 [adafruit-ampy 1.1.0](https://pypi.org/project/adafruit-ampy/)
 
-Download scale firmware
------------------------
+# Installation
+
+## Download scale firmware
 
 This can be done in multiple ways, e.g.
 
@@ -40,8 +39,7 @@ git clone https://github.com/Nkawu/coffee-scale-firmware.git
 
 Both these methods will create a folder named `coffee-scale-firmware`​
 
-**Set up the Python environment on your computer**
---------------------------------------------------
+# Set up the Python environment on your computer
 
 There are several ways of achieving the steps below, I found using the python library esptool.py to be the most convenient to flash the ESP32 and using ampy to upload micropython scripts (AKA scale firmware). This assumes python3 is available on your computer.
 
@@ -61,7 +59,7 @@ source env/bin/activate
 pip install --upgrade pip
 ```
 
-**IMPORTANT**: after using the python virtual environment, remember to deactivate it
+:exclamation: **IMPORTANT**: after using the python virtual environment, remember to deactivate it
 
 ```sh
 deactivate
@@ -73,8 +71,7 @@ deactivate
 pip install --upgrade esptool adafruit-ampy
 ```
 
-Install MicroPython firmware on the ESP32
------------------------------------------
+## Install MicroPython firmware on the ESP32
 
 1\. Download the MicroPython firmware for your ESP32 board from <https://micropython.org/download/esp32/>
 
@@ -114,9 +111,9 @@ Output should look similar to this:
 export ESP32_PORT=/dev/cu.usbserial-01C010F8
 ```
 
-4\. Backup then erase the current ESP32 firmware, download and flash the micropython firmware:
+5\. Backup then erase the current ESP32 firmware, download and flash the micropython firmware:
 
-**_NOTE: You will not be able to flash the micropython firmware if you forget to erase the current flash!_**
+:exclamation: _You will not be able to flash the micropython firmware if you forget to erase the current flash!_
 
 ```sh
 # 1 - backup ESP32 factory 4MB firmware
@@ -129,8 +126,7 @@ esptool.py --chip esp32 --port ${ESP32_PORT} erase_flash
 esptool.py --chip esp32 --port ${ESP32_PORT} --baud 460800 write_flash --compress --flash_mode dio --flash_freq 40m 0x1000 esp32-idf4-20200902-v1.13.bin
 ```
 
-Configure your WiFi settings in the scale firmware
---------------------------------------------------
+## Configure your WiFi settings in the scale firmware
 
 If you wish to have your scale connect to WiFi, e.g. to use WebREPL, add your WiFi credentials to `boot.py` script in the `firmware` folder. Update the following line:
 
@@ -145,8 +141,9 @@ If no WiFi connection is required (this is not required for the scale to functio
 # do_connect()
 ```
 
-Upload the scale firmware to the ESP32
---------------------------------------
+## Upload the scale firmware to the ESP32
+
+To upload the source files to the microcontroller, either use [WebREPL](https://docs.micropython.org/en/latest/esp8266/tutorial/repl.html) or [ampy](https://github.com/scientifichackers/ampy).
 
 1\. Configure ampy:
 
@@ -175,12 +172,11 @@ ampy ls
 ampy reset
 ```
 
-Calibrate the scale
--------------------
+## Calibrate the scale
 
 At this point the scale should be fully assembled (or the weight measurement part at least). Calibration involves running the `calibration.py` script in the firmware from a MicroPython REPL prompt (stands for Read Evaluate Print Loop) and completing several steps with a 5 second pause inbetween each step.
 
-**YOU WILL NEED A CALIBRATED 100g WEIGHT TO CALIBRATE THE SCALE!!!**
+:exclamation: **YOU WILL NEED A CALIBRATED 100g WEIGHT TO ACCURATELY CALIBRATE THE SCALE!!!**
 
 The ESP32 will need to be connected to the computer via USB for this step. While the `screen` utility is used below, there are as usual several ways to get a REPL prompt.
 
@@ -206,7 +202,7 @@ At this point you may need to press Ctrl-C to get to a prompt. The screen utilit
 exec(open('calibrate.py').read())
 ```
 
-Be ready to execute the steps, they come fast! Here is sample output:
+:exclamation: Be ready to execute the steps, they come fast! Here is sample output:
 
 ```text
 *** Remove weight
@@ -252,7 +248,6 @@ ampy put firmware/main.py
 ```
 
 Disconnect the scale from your computer - it should be 100% functional at this point!
-
 
 
 
